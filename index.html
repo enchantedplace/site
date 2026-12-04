@@ -11,6 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Give+You+Glory&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<script>
+if (location.pathname.endsWith("/index.html")) {
+  history.replaceState(null, "", location.pathname.slice(0, -10) || "/");
+}
+</script>
 </head>
 <body class="page-home">
 <div class="home" data-home>
@@ -22,7 +27,7 @@
 
 <header class="home-header">
 <div class="bar">
-<a href="index.html" class="brand">enchanted<span class="dot">.</span>place</a>
+<a href="/" class="brand">enchanted<span class="dot">.</span>place</a>
 <nav aria-label="Main" class="nav-links">
 <a href="practices.html">Practices</a>
 <a href="journeys.html">Journeys</a>
