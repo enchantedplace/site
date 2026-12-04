@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Inner pages — Practices, Journeys, Objects, About
+   ========================================================================== */
+
+/* ---------- Photo heroes ---------- */
+
+.photo-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
+.photo-hero .photo,
+.photo-hero .veil { position: absolute; inset: 0; }
+.photo-hero .content { position: relative; }
+
+.photo--tree {
+  background-image: url(../images/practices-tree.jpg);
+  background-size: cover;
+  background-position: center 35%;
+  opacity: 0.4;
+  filter: saturate(0.8);
+}
+.veil--side { background: linear-gradient(90deg, rgba(28,33,27,0.92) 0%, rgba(28,33,27,0.7) 50%, rgba(28,33,27,0.35) 100%); }
+
+.photo--forest {
+  background-image: url(../images/about-forest-network.png);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  filter: saturate(0.7);
+}
+.veil--down { background: linear-gradient(180deg, rgba(28,33,27,0.55) 0%, rgba(28,33,27,0.35) 40%, rgba(28,33,27,0.92) 100%); }
+
+.lede { font-size: 18px; color: var(--on-dark-2); text-wrap: pretty; }
+
+/* ---------- Practices ---------- */
+
+.persona { padding: 18px 24px; }
+.persona h3 { font-family: var(--font-script); font-weight: 400; font-size: 36px; line-height: 1.2; }
+.persona .role { font-size: 14px; color: var(--text-3); }
+.persona p { padding-top: 16px; color: var(--text-2); text-wrap: pretty; }
+
+.case { display: flex; flex-direction: column; overflow: hidden; }
+.case .logo {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--sand);
+}
+.case .logo img { max-width: 100%; height: auto; display: block; }
+.case .body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px; }
+.case .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.case h3 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.case p.text { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+
+.body-lg { color: var(--text-2); font-size: 17px; text-wrap: pretty; }
+
+/* ---------- Journeys ---------- */
+
+.journey { padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
+.journey .length { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.journey h3 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; line-height: 1.15; }
+
+/* ---------- About ---------- */
+
+.glass {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(243,238,228,0.06);
+  border: 1px solid rgba(243,238,228,0.22);
+  border-radius: 6px;
+  padding: 32px 34px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.glass .statement { font-family: var(--font-serif); font-size: 30px; line-height: 1.25; }
+
+.letter {
+  max-width: 720px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: clamp(32px, 6vw, 72px);
+  box-shadow: 0 1px 0 #E7DFD0, 0 24px 48px -28px rgba(28,33,27,0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.7;
+  color: #2A2E27;
+}
+.letter p { text-wrap: pretty; }
+.letter .signature {
+  font-family: var(--font-script);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--ink);
+  align-self: flex-end;
+  margin-top: 8px;
+}
+
+.faq { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 24px 0; }
+.faq h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.faq .answer { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; color: var(--text-2); }
+.faq .answer p { text-wrap: pretty; }
