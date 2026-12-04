@@ -21,14 +21,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # Checkout by branch name — required for SHA-256 repos
-      # (fetching github.sha directly fails with "couldn't find remote ref")
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
+      # Manual clone by branch name — actions/checkout cannot fetch SHA-256 commits
+      - name: Clone repository
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init site
+          cd site
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_REF_NAME}"
+          git checkout --force FETCH_HEAD
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
+
       - id: deployment
         uses: actions/deploy-pages@v4
