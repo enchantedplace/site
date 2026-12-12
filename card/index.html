@@ -192,7 +192,6 @@ fieldset{border:0;padding:0;margin:0}
   <div class="after" id="after">
    <div class="btns">
     <button class="btn" id="send"><img src="seal-dark.png" alt="" width="30" height="12">Send a letter from the forest</button>
-    <button class="btn ghost" id="again">Close the card</button>
    </div>
    <footer><b>enchanted<span>.</span>place</b> · hi@enchanted.place<br><br>We gather on the traditional, ancestral, and unceded territories of the xʷməθkʷəy̓əm (Musqueam), Sḵwx̱wú7mesh (Squamish), and səlilwətaɬ (Tsleil-Waututh) Nations, whose peoples have tended these lands since time immemorial.</footer>
   </div>
@@ -291,15 +290,23 @@ env.addEventListener('click', () => {
   setTimeout(() => env.classList.add('gone'), 1900);
   setTimeout(() => { env.style.display='none'; wrap.classList.add('show'); hint.textContent='tap the card to open it'; hint.style.opacity=.85; card.focus({preventScroll:true}); }, 2700);
 });
-card.addEventListener('click', () => {
+let showT;
+card.addEventListener('click', e => {
   if (card.classList.contains('opened')) return;
+  e.stopPropagation();
   card.classList.add('opened'); card.setAttribute('aria-label','The open card');
   hint.style.opacity = 0;
-  setTimeout(() => { after.classList.add('show'); pan.classList.add('show'); }, 1500);
+  showT = setTimeout(() => { after.classList.add('show'); pan.classList.add('show'); }, 1500);
 });
+function closeCard(){ clearTimeout(showT); card.classList.remove('opened','left'); card.setAttribute('aria-label','Open the card'); after.classList.remove('show'); pan.classList.remove('show'); }
+// a click anywhere closes the open card, except on buttons, links, the letter form and the footer
+document.addEventListener('click', e => {
+  if (!card.classList.contains('opened') || e.target.closest('dialog, .btn, a, footer, .pan')) return;
+  closeCard();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('opened') && !document.querySelector('dialog[open]')) closeCard(); });
 $('toLeft').addEventListener('click', () => card.classList.add('left'));
 $('toRight').addEventListener('click', () => card.classList.remove('left'));
-$('again').addEventListener('click', () => { card.classList.remove('opened','left'); after.classList.remove('show'); pan.classList.remove('show'); hint.textContent='tap the card to open it'; hint.style.opacity=.85; });
 
 addEventListener('pointermove', e => { const g=$('glow'); g.style.setProperty('--gx', e.clientX+'px'); g.style.setProperty('--gy', e.clientY+'px'); });
 $('stars').innerHTML = Array.from({length:14}, () => {
