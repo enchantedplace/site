@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A card from enchanted.place</title>
+<meta name="description" content="A letter from the forest, for the turning of the year.">
+<meta property="og:title" content="A card from enchanted.place">
+<meta property="og:description" content="A letter from the forest, for the turning of the year.">
+<meta property="og:image" content="https://enchanted.place/card/front.jpg">
+<meta property="og:url" content="https://enchanted.place/card/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A digital holiday card that arrives in an envelope closed with a wax seal stamped with a leaf. The recipient breaks the seal, opens an ink-drawn tree card and reads a greeting and a small nature invitation addressed to them. They can then send a friend their own letter from the forest with a personal message and an invitation chosen from a list. Dark ink background with a warm glow, like an e-card or greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Give+You+Glory&family=IM+Fell+English:ital@0;1&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#14160e;--ink2:#22251a;--paper:#e6dcc8;--paper2:#d9cdb5;--text:#2a2620;--glow:#e3a857;--amber:#b2803a;--soft:#cfc4ad;--mute:#9b937f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--ink2),var(--ink) 70%);color:var(--soft);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+#glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(380px 380px at var(--gx,50%) var(--gy,40%),rgba(227,168,87,.15),transparent 70%)}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;top:-10px;border-radius:50%;background:var(--glow);opacity:0;box-shadow:0 0 8px var(--glow);animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}15%{opacity:.7}100%{transform:translateY(105vh);opacity:0}}
+main{position:relative;min-height:100svh;display:grid;place-items:center;padding:28px 16px 40px}
+.stage{display:grid;justify-items:center;gap:20px;width:100%}
+.hint{font-family:"IM Fell English",serif;font-style:italic;font-size:17px;opacity:.85;text-align:center;min-height:1.6em;transition:opacity .6s}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* envelope */
+.env{--w:min(88vw,460px);width:var(--w);aspect-ratio:1.45;position:relative;cursor:pointer;border:0;padding:0;background:none;transition:transform 1s ease,opacity 1s ease;perspective:1200px}
+.env:focus-visible{outline:2px solid var(--glow);outline-offset:8px;border-radius:6px}
+.env>span{position:absolute;inset:0;border-radius:4px}
+.env .back{background:linear-gradient(160deg,#d3c6aa,#c5b796);box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.env .pocket{background:linear-gradient(20deg,#d8ccb2,#e5dac5);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{bottom:auto;height:60%;background:linear-gradient(180deg,#e2d7c1,#d2c5a9);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease .9s;z-index:3}
+.env .to{inset:auto 0 6% 0;text-align:center;z-index:4;color:var(--text);font-family:"Give You Glory",cursive;font-size:clamp(20px,5.4vw,28px);line-height:1.2;padding:0 12px}
+.env .to small{display:block;font:italic 15px "IM Fell English",serif;opacity:.75;margin-top:2px}
+.env.open .flap{transform:rotateX(178deg);z-index:1}
+.env.gone{transform:translateY(40px) scale(.9);opacity:0;pointer-events:none}
+.env .seal{position:absolute;inset:auto;left:50%;top:57%;width:clamp(96px,26vw,124px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+.seal .half{position:absolute;inset:0;transition:transform .7s cubic-bezier(.5,0,.6,1),opacity .7s ease}
+.seal .l{clip-path:polygon(0 0,52% 0,46% 22%,55% 41%,45% 60%,53% 79%,48% 100%,0 100%)}
+.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,53% 79%,45% 60%,55% 41%,46% 22%)}
+.seal svg{width:100%;height:100%;display:block}
+.env .seal{transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s ease}
+.env.open .seal{opacity:0;filter:drop-shadow(0 0 14px rgba(227,168,87,.9)) blur(7px) brightness(1.5);transform:translate(-50%,-50%) scale(1.15)}
+.mote{position:absolute;width:4px;height:4px;border-radius:50%;background:#f0c27a;box-shadow:0 0 8px #e3a857;z-index:6;pointer-events:none;animation:rise2 1.6s ease-out forwards}
+@keyframes rise2{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--mx),var(--my)) scale(.4)}}
+/* card */
+.cardwrap{display:none;perspective:2000px}
+.cardwrap.show{display:block;animation:rise 1.1s ease both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.card{--h:min(70svh,640px);--w:calc(var(--h)*.75);position:relative;width:var(--w);height:var(--h);transition:transform 1.2s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer;border:0;padding:0;background:none;display:block;color:var(--text)}
+.card:focus-visible{outline:2px solid var(--glow);outline-offset:8px}
+.face{position:absolute;inset:0;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.inside{background:url(inside.jpg) center/cover;transform:translateZ(-1px)}
+.cover{transform-origin:left center;transition:transform 1.4s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;z-index:2}
+.cover .f,.cover .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px}
+.cover .f{background:url(front.jpg) center/cover}
+.cover .b::after,.inside::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3px}
+.cover .b::after{background:linear-gradient(to left,rgba(58,42,22,.28),rgba(58,42,22,.1) 5%,transparent 16%)}
+.inside::before{background:linear-gradient(to right,rgba(58,42,22,.28),rgba(58,42,22,.1) 5%,transparent 16%);opacity:0;transition:opacity 1s ease .6s}
+.card.opened .inside::before{opacity:1}
+.cover .b{background:url(left-plain.jpg) center/cover;transform:rotateY(180deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.inv{position:absolute;left:17%;right:17%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--text);gap:calc(var(--h)*.025)}
+.inv .lf{width:calc(var(--w)*.42);height:auto;display:block}
+.inv em{font:italic calc(var(--h)*.026) "IM Fell English",serif;color:var(--amber);letter-spacing:.02em}
+.inv p{margin:0;font-family:"Give You Glory",cursive;font-size:calc(var(--h)*.036);line-height:1.45;color:var(--text)}
+.personal{position:absolute;left:13%;right:13%;text-align:center;opacity:0;transition:opacity 1.2s ease 1s}
+.dear{top:15%;font-family:"Give You Glory",cursive;font-size:calc(var(--h)*.048)}
+.note{top:56%;font:italic calc(var(--h)*.027)/1.42 "IM Fell English",serif;white-space:pre-line}
+.sign{bottom:9%;font-family:"Give You Glory",cursive;font-size:calc(var(--h)*.04)}
+.card.opened .personal{opacity:1}
+.pan{display:none;gap:10px}
+@media (min-width:760px){
+ .card.opened{transform:translateX(50%)}
+ .card.opened .cover{transform:rotateY(-180deg);box-shadow:none}
+}
+@media (max-width:759.98px){
+ .card{--h:min(66svh,calc(84vw/.75))}
+ .card.opened .cover{transform:rotateY(-180deg);box-shadow:none;visibility:hidden;transition:transform 1.4s cubic-bezier(.3,.7,.2,1),visibility 0s linear 1.3s}
+ .card.opened.left{transform:translateX(100%)}
+ .card.opened.left .cover{visibility:visible;transition:transform 1.4s cubic-bezier(.3,.7,.2,1),visibility 0s}
+ .inside{transition:visibility 0s linear .5s}
+ .card.opened.left .inside{visibility:hidden}
+ .pan.show{display:flex}
+}
+.after{display:none;max-width:560px;margin-top:40px;text-align:center;gap:16px;justify-items:center}
+.after.show{display:grid;animation:rise 1.2s ease both}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{font:500 15px "Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:box-shadow .3s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 24px rgba(227,168,87,.6);outline:none}
+.btn.ghost{background:transparent;color:var(--soft);border:1px solid rgba(207,196,173,.45)}
+.btn.small{padding:8px 16px;min-height:44px;font-size:14px}
+footer{font-size:12.5px;color:var(--mute);text-align:center;max-width:520px;line-height:1.5;margin-top:44px}
+footer b{font:400 16px "IM Fell English",serif;color:var(--soft)}
+footer b span{color:var(--amber)}
+/* composer */
+dialog{border:0;padding:0;overflow:visible;background:transparent;color:var(--soft);width:min(94vw,640px);max-height:92svh}
+dialog::backdrop{background:rgba(10,11,7,.78);backdrop-filter:blur(3px)}
+.sheet{background:linear-gradient(180deg,#232619,#1a1d13);border:1px solid rgba(207,196,173,.18);border-radius:22px;padding:24px;overflow:auto;max-height:92svh}
+.sheet h2{font:400 32px/1.1 "IM Fell English",serif;margin:0 0 4px;color:var(--paper)}
+.sheet .lede{margin:0 0 14px;color:var(--soft)}
+.sheet label,.sheet legend{display:block;font-size:14px;margin:14px 0 6px;color:var(--soft)}
+.sheet input,.sheet textarea{width:100%;font:16px "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border-radius:14px;border:1px solid rgba(207,196,173,.3);background:#14160e;color:var(--paper)}
+.sheet textarea{min-height:96px;resize:vertical}
+.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--glow);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+fieldset{border:0;padding:0;margin:0}
+.invites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.invites label{margin:0;display:block;cursor:pointer;border:1px solid rgba(207,196,173,.25);border-radius:16px;padding:12px 14px;background:#14160e;font:15px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--paper);transition:border-color .2s,box-shadow .2s}
+.invites input{position:absolute;opacity:0;width:1px;height:1px}
+.invites input:checked+span{color:var(--glow)}
+.invites label:has(input:checked){border-color:var(--glow);box-shadow:0 0 18px rgba(227,168,87,.25)}
+.invites label:has(input:focus-visible){outline:2px solid var(--glow)}
+.count{font-size:12.5px;color:var(--mute);text-align:right}
+.result{display:none;margin-top:18px;gap:10px}
+.result.show{display:grid}
+.result div{background:#14160e;border-radius:14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;color:var(--paper)}
+.result h3{font:400 18px "IM Fell English",serif;margin:6px 0 0;color:var(--paper)}
+.close{float:right;background:none;border:0;color:var(--soft);font-size:28px;line-height:1;cursor:pointer;width:44px;height:44px;margin:-10px -10px 0 0;border-radius:50%}
+.close:focus-visible{outline:2px solid var(--glow)}
+.err{color:#e9a07a;font-size:14px;min-height:1.2em;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stars{display:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div class="stars" id="stars"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="waxg" cx="38%" cy="32%" r="75%">
+   <stop offset="0" stop-color="#d9a35a"/><stop offset=".5" stop-color="#ad7633"/><stop offset="1" stop-color="#6a4419"/>
+  </radialGradient>
+  <radialGradient id="waxin" cx="60%" cy="65%" r="70%">
+   <stop offset="0" stop-color="#c08a42"/><stop offset="1" stop-color="#8d6128"/>
+  </radialGradient>
+  <filter id="wax" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="t"/>
+   <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+   <feGaussianBlur in="d" stdDeviation="3.2" result="dome"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="3" result="fine"/>
+   <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0" result="fineA"/>
+   <feTurbulence type="turbulence" baseFrequency=".09" numOctaves="2" seed="11" result="ripple"/>
+   <feColorMatrix in="ripple" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0" result="rippleA"/>
+   <feComposite in="dome" in2="fineA" operator="arithmetic" k2="1" k3="1" result="h1"/>
+   <feComposite in="h1" in2="rippleA" operator="arithmetic" k2="1" k3="1" result="height"/>
+   <feSpecularLighting in="height" surfaceScale="4.5" specularConstant=".85" specularExponent="16" lighting-color="#ffe9bf" result="spec">
+    <fePointLight x="28" y="16" z="80"/>
+   </feSpecularLighting>
+   <feDiffuseLighting in="height" surfaceScale="4.5" diffuseConstant="1.05" lighting-color="#ffffff" result="diff">
+    <feDistantLight azimuth="225" elevation="52"/>
+   </feDiffuseLighting>
+   <feComposite in="d" in2="diff" operator="arithmetic" k1="1.15" result="lit"/>
+   <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+   <feComposite in="lit" in2="spec2" operator="arithmetic" k2="1" k3=".55"/>
+  </filter>
+  <filter id="press" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="5" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0" result="na"/>
+   <feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="1" k3="1" result="h"/>
+   <feDiffuseLighting in="h" surfaceScale="1.6" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+   <feComposite in2="SourceGraphic" operator="arithmetic" k1="1.1"/>
+   <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <symbol id="leaf" viewBox="0 0 40 60">
+   <path d="M20 56C8 44 7 22 20 5c13 17 12 39 0 51Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+   <path d="M20 60V9M20 22l-7-6M20 22l7-6M20 33l-9-7M20 33l9-7M20 44l-8-6M20 44l8-6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+<main>
+ <div class="stage" id="stage">
+  <button class="env" id="env" aria-label="Open the envelope">
+   <span class="back grain"></span><span class="pocket grain"></span><span class="flap grain"></span>
+   <span class="seal" id="seal"></span>
+  </button>
+  <div class="cardwrap" id="cardwrap">
+   <button class="card" id="card" aria-label="Open the card">
+    <span class="face inside">
+     <span class="personal dear" id="dear"></span>
+     <span class="personal note" id="note"></span>
+     <span class="personal sign" id="sign"></span>
+    </span>
+    <span class="face cover"><span class="f"></span><span class="b"><span class="inv"><img class="lf" src="leaf-amber.png" alt=""><em>an invitation</em><p id="invite"></p></span></span></span>
+   </button>
+  </div>
+  <div class="pan" id="pan">
+   <button class="btn ghost small" id="toLeft">‹ the invitation</button>
+   <button class="btn ghost small" id="toRight">the message ›</button>
+  </div>
+  <div class="after" id="after">
+   <div class="btns">
+    <button class="btn" id="send"><img src="seal-dark.png" alt="" width="30" height="12">Send a letter from the forest</button>
+    <button class="btn ghost" id="again">Close the card</button>
+   </div>
+   <footer><b>enchanted<span>.</span>place</b> · hi@enchanted.place<br><br>We gather on the traditional, ancestral, and unceded territories of the xʷməθkʷəy̓əm (Musqueam), Sḵwx̱wú7mesh (Squamish), and səlilwətaɬ (Tsleil-Waututh) Nations, whose peoples have tended these lands since time immemorial.</footer>
+  </div>
+ </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+ <form class="sheet" id="form" novalidate>
+  <button type="button" class="close" id="x" aria-label="Close">×</button>
+  <h2 id="dlgT">Send a letter from the forest</h2>
+  <p class="lede">Write a few words to someone you care about, and choose an invitation for them to try. They'll receive the same envelope and card you just opened.</p>
+  <div class="row">
+   <div><label for="fTo">Their first name</label><input id="fTo" maxlength="30" autocomplete="off" placeholder="Mia"></div>
+   <div><label for="fFrom">Your name</label><input id="fFrom" maxlength="30" autocomplete="off" placeholder="Dana"></div>
+  </div>
+  <label for="fMsg">Your message</label>
+  <textarea id="fMsg" maxlength="200" placeholder="I thought of you on my walk this morning."></textarea>
+  <div class="count" id="cnt">0 / 200</div>
+  <fieldset><legend>Choose an invitation for them</legend><div class="invites" id="invites"></div></fieldset>
+  <p class="err" id="err" role="alert"></p>
+  <div class="btns" style="justify-content:flex-start;margin-top:6px"><button class="btn" type="submit">Create my letter</button></div>
+  <div class="result" id="result" aria-live="polite">
+   <h3>Your letter's link</h3><div id="rLink"></div>
+   <span><button type="button" class="btn ghost small" data-c="rLink">Copy link</button></span>
+   <h3>A message to send with it</h3><div id="rText"></div>
+   <span><button type="button" class="btn ghost small" data-c="rText">Copy message</button> <button type="button" class="btn ghost small" id="preview">Preview it</button></span>
+  </div>
+ </form>
+</dialog>
+
+<script>
+{
+// ---------- settings ----------
+const CARD_URL = location.origin + location.pathname;
+const SIGN = 'with warmth, Cyndi';
+// Personal notes for Cyndi's own cards, by link name (#tamara). Anyone with the link can read them.
+const NOTES = {};
+const INVITES = [
+ 'Find a window. Follow one thing that is moving, for three breaths.',
+ 'Rest your hand on something that has been outside all night. Notice its temperature before you name it.',
+ 'Listen for the farthest sound you can hear. Then the nearest.',
+ 'Find a bare branch and look for its buds. Touch them. Make a wish.',
+ 'Step outside and let the air touch your face. What does today smell like?',
+ 'Choose a tree on your street. Greet it each time you pass, for one week.',
+ 'Hold something warm with both hands. Feel the warmth travel up your arms.',
+ 'Before sleep, recall one thing the day offered you, and thank it.'
+];
+
+const $ = id => document.getElementById(id);
+const env=$('env'), card=$('card'), wrap=$('cardwrap'), hint={style:{},textContent:''}, after=$('after'), pan=$('pan');
+const nice = s => s.split('-').filter(Boolean).map(w => w[0].toUpperCase()+w.slice(1)).join(' ');
+
+// ---------- letters travel inside the link (no server) ----------
+const A='abcdefghijklmnopqrstuvwxyz234567';
+function b32e(str){const b=new TextEncoder().encode(str);let bits=0,v=0,o='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){o+=A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=A[(v<<(5-bits))&31];return o;}
+function b32d(s){let bits=0,v=0;const out=[];for(const c of s){const i=A.indexOf(c);if(i<0)throw 0;v=(v<<5)|i;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8;}}return new TextDecoder().decode(new Uint8Array(out));}
+const clean = (s,n) => String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+
+// ---------- wax seal ----------
+function blob(){let d='',n=36;for(let k=0;k<=n;k++){const a=k/n*Math.PI*2;const r=50+3.2*Math.sin(a*5+1)+2.2*Math.sin(a*9+2.3)+(k%7===3?3:0);d+=(k?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(60+r*Math.sin(a)).toFixed(1);}return d+'Z';}
+const sealSVG = '<img src="wax-seal.png" alt="" style="width:100%;height:100%;display:block">';
+$('seal').innerHTML = sealSVG;
+
+// ---------- what this link shows ----------
+let letter=null;
+function render(){
+  const h = (location.hash||'').slice(1).toLowerCase();
+  letter=null; let name='';
+  if (/^l-[a-z2-7]+$/.test(h)) {
+    try{ const o=JSON.parse(b32d(h.slice(2))); letter={t:clean(o.t,30),f:clean(o.f,30),m:clean(o.m,200),i:Math.max(0,Math.min(INVITES.length-1,o.i|0))}; }catch{ letter=null; }
+  } else if (/^[a-z0-9-]+$/.test(h)) name = nice(h);
+  const to = letter ? letter.t : name;
+  $('dear').textContent = to ? 'Dear ' + to + ',' : 'Dear friend,';
+  $('note').textContent = letter ? letter.m : (NOTES[h] || '');
+  $('sign').textContent = letter ? (letter.f ? 'with warmth, ' + letter.f : 'with warmth') : SIGN;
+  $('invite').textContent = INVITES[letter ? letter.i : 0];
+  document.title = to ? 'A letter for ' + to : 'A card from enchanted.place';
+}
+render();
+addEventListener('hashchange', () => { render(); reset(); });
+
+function reset(){
+  env.classList.remove('open','gone'); env.style.display=''; wrap.classList.remove('show'); card.classList.remove('opened','left');
+  after.classList.remove('show'); pan.classList.remove('show'); hint.textContent='tap the seal to open'; hint.style.opacity=.85;
+}
+
+env.addEventListener('click', () => {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open'); hint.style.opacity=0;
+  const sl=$('seal');
+  for(let i=0;i<16;i++){ const m=document.createElement('i'); m.className='mote';
+    m.style.left=(sl.offsetLeft + (Math.random()-.5)*sl.offsetWidth*.7)+'px';
+    m.style.top=(sl.offsetTop + (Math.random()-.5)*sl.offsetHeight*.6)+'px';
+    m.style.setProperty('--mx',((Math.random()-.5)*80)+'px'); m.style.setProperty('--my',(-40-Math.random()*90)+'px');
+    m.style.animationDelay=(Math.random()*.5)+'s'; env.appendChild(m); setTimeout(()=>m.remove(),2400); }
+  setTimeout(() => env.classList.add('gone'), 1900);
+  setTimeout(() => { env.style.display='none'; wrap.classList.add('show'); hint.textContent='tap the card to open it'; hint.style.opacity=.85; card.focus({preventScroll:true}); }, 2700);
+});
+card.addEventListener('click', () => {
+  if (card.classList.contains('opened')) return;
+  card.classList.add('opened'); card.setAttribute('aria-label','The open card');
+  hint.style.opacity = 0;
+  setTimeout(() => { after.classList.add('show'); pan.classList.add('show'); }, 1500);
+});
+$('toLeft').addEventListener('click', () => card.classList.add('left'));
+$('toRight').addEventListener('click', () => card.classList.remove('left'));
+$('again').addEventListener('click', () => { card.classList.remove('opened','left'); after.classList.remove('show'); pan.classList.remove('show'); hint.textContent='tap the card to open it'; hint.style.opacity=.85; });
+
+addEventListener('pointermove', e => { const g=$('glow'); g.style.setProperty('--gx', e.clientX+'px'); g.style.setProperty('--gy', e.clientY+'px'); });
+$('stars').innerHTML = Array.from({length:14}, () => {
+  const l=Math.random()*100, d=10+Math.random()*12, dl=-Math.random()*20, s=2+Math.random()*3;
+  return `<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`;
+}).join('');
+
+// ---------- composer ----------
+const dlg=$('dlg');
+$('invites').innerHTML = INVITES.map((t,i)=>`<label><input type="radio" name="inv" value="${i}" ${i===0?'checked':''}><span></span></label>`).join('');
+$('invites').querySelectorAll('span').forEach((s,i)=> s.textContent = INVITES[i]);
+$('fMsg').addEventListener('input', e => $('cnt').textContent = e.target.value.length + ' / 200');
+$('send').addEventListener('click', () => { try{ dlg.showModal(); }catch{ dlg.setAttribute('open',''); } $('fTo').focus(); });
+$('x').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+let made='';
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const t=clean($('fTo').value,30), f=clean($('fFrom').value,30), m=clean($('fMsg').value,200);
+  const i=+(document.querySelector('input[name=inv]:checked')||{value:0}).value;
+  if(!t || !f){ $('err').textContent='Add their first name and yours.'; return; }
+  $('err').textContent='';
+  made = 'l-' + b32e(JSON.stringify({t,f,m,i}));
+  const link = CARD_URL + '#' + made;
+  $('rLink').textContent = link;
+  $('rText').textContent = `${t}, I sent you a letter from the forest. Open it when you have a quiet minute: ${link}`;
+  $('result').classList.add('show');
+  $('result').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+$('result').addEventListener('click', async e => {
+  const b=e.target.closest('[data-c]'); if(!b) return;
+  try{ await navigator.clipboard.writeText($(b.dataset.c).textContent); b.textContent='Copied'; }
+  catch{ b.textContent='Select the text to copy'; }
+});
+$('preview').addEventListener('click', () => { dlg.close(); location.hash = made; window.scrollTo(0,0); });
+}
+</script>
+</body>
+</html>
