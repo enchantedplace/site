@@ -105,3 +105,16 @@
 .faq h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
 .faq .answer { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; color: var(--text-2); }
 .faq .answer p { text-wrap: pretty; }
+.faq + .faq { border-top: 0; }
+
+/* ---------- Upcoming (walks and gatherings) ---------- */
+
+.upcoming { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+.upcoming .event { padding: 32px 30px; display: flex; flex-direction: column; gap: 10px; }
+.upcoming .when { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.upcoming h3 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.upcoming .where { font-size: 15px; color: var(--text-3); }
+.upcoming .event p.text { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+.upcoming .event a.more { margin-top: 8px; font-size: 15px; color: var(--amber-deep); }
+.upcoming-empty { color: var(--text-2); }
+.upcoming [hidden], .upcoming[hidden] { display: none; }

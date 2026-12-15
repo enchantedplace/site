@@ -123,7 +123,48 @@
 <a href="https://www.eventbrite.com/o/enchanted-place-120780031136" target="_blank" rel="noopener" class="btn btn--dark glow">Join community walks</a>
 </div>
 </div>
+<div class="container stack" style="padding-bottom:110px; gap:24px">
+<p class="eyebrow eyebrow--muted">Coming up</p>
+<div class="upcoming" data-upcoming>
+<article class="card event" data-end="2026-12-19">
+<p class="when">Sat, Dec 19 · 10:00–11:30 AM</p>
+<h3>Forest Walk &amp; Writing: Home, coming</h3>
+<p class="where">Stanley Park, Georgia Street entrance</p>
+<p class="text">A slow walk before the holidays, a place to sit and write, and warm tea in a closing circle. Everyone is welcome, just as you arrive.</p>
+<a class="more" href="https://www.eventbrite.com/e/forest-walk-writing-home-coming-registration-2006555812450" target="_blank" rel="noopener">Reserve a place</a>
+</article>
+<article class="card event" data-end="2026-12-27">
+<p class="when">Sun, Dec 27 · from 1:00 PM</p>
+<h3>Intentional Walk, for the Turning of the Year</h3>
+<p class="where">Queen Elizabeth Park, then indoors nearby · $49</p>
+<p class="text">A short walk, then tea, writing and a circle indoors, to set an intention for the year ahead.</p>
+<a class="more" href="https://www.eventbrite.com/o/enchanted-place-120780031136" target="_blank" rel="noopener">See it on Eventbrite</a>
+</article>
+<article class="card event" data-end="2027-01-29">
+<p class="when">Thu, Jan 29, 2027 · evening</p>
+<h3>The Return: a screening and gathering</h3>
+<p class="where">Vancouver · venue to be announced</p>
+<p class="text">A short film that follows a day from the forest to the sea, other climate short films, and a gathering for climate conversations. Climate conversations are for everyone.</p>
+<a class="more" href="letters/">Hear first in the letters</a>
+</article>
+</div>
+<p class="upcoming-empty" data-upcoming-empty hidden>New walks are shared in the <a href="letters/">letters</a> first.</p>
+</div>
 </section>
+<script>
+// Hide walks once their day has passed (Vancouver time), so the list never shows old dates.
+(function () {
+  var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Vancouver" });
+  var left = 0;
+  document.querySelectorAll("[data-upcoming] [data-end]").forEach(function (el) {
+    if (el.getAttribute("data-end") < today) el.hidden = true; else left++;
+  });
+  if (!left) {
+    document.querySelector("[data-upcoming]").hidden = true;
+    document.querySelector("[data-upcoming-empty]").hidden = false;
+  }
+})();
+</script>
 
 <section id="guide" class="dark-band" style="background-image:radial-gradient(ellipse 50% 90% at 85% 100%, rgba(226,167,94,0.32), rgba(226,167,94,0) 70%)">
 <div class="container split" style="padding-top:120px; padding-bottom:120px; gap:48px; align-items:center">
