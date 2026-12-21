@@ -141,8 +141,8 @@ body.page-home { background: var(--night); }
 
 .water {
   position: relative;
-  min-height: 1220px;
-  padding-bottom: 260px;
+  min-height: 1100px;
+  padding-bottom: 160px;
   overflow: hidden;
   background: #FFFFFF;
   color: var(--night);
@@ -328,6 +328,7 @@ body.page-home { background: var(--night); }
   /* On phones the header scrolls away instead of covering the screen */
   .home-header { position: relative; }
   .leaf { margin-top: 0 !important; }
+  .water { min-height: 0; padding-bottom: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
