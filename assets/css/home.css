@@ -141,8 +141,8 @@ body.page-home { background: var(--night); }
 
 .water {
   position: relative;
-  min-height: 1220px;
-  padding-bottom: 260px;
+  min-height: 1100px;
+  padding-bottom: 160px;
   overflow: hidden;
   background: #FFFFFF;
   color: var(--night);
@@ -328,9 +328,7 @@ body.page-home { background: var(--night); }
   /* On phones the header scrolls away instead of covering the screen */
   .home-header { position: relative; }
   .leaf { margin-top: 0 !important; }
-  /* On phones the acknowledgement wraps long; let it flow under the call to action instead of overlapping it */
-  .water { padding-bottom: 0 !important; min-height: 0 !important; }
-  .water-footer { position: relative; margin-top: 72px; padding-top: 24px; padding-bottom: 32px; }
+  .water { min-height: 0; padding-bottom: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
