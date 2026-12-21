@@ -206,3 +206,5 @@
 .guide-form .consent input { margin-top: 2px; flex: none; }
 .guide-form button { align-self: flex-start; border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: 17px; }
 .guide-form .form-note { font-size: 14px; color: var(--text-3); }
+.guide-form .form-status { font-size: 17px; color: var(--ink); min-height: 1em; }
+.guide-form .form-status:empty { display: none; }
