@@ -325,6 +325,8 @@ body.page-home { background: var(--night); }
 @media (max-width: 600px) {
   .home-header .bar, .water-footer { padding-left: 24px; padding-right: 24px; }
   .home-header .bar { padding-top: 16px; padding-bottom: 4px; gap: 4px; }
+  /* On phones the header scrolls away instead of covering the screen */
+  .home-header { position: relative; }
   .leaf { margin-top: 0 !important; }
 }
 
