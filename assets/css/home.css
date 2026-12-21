@@ -206,7 +206,7 @@ body.page-home { background: var(--night); }
 .leaf-label { font-size: 46px; line-height: 1; color: var(--night); }
 .leaf-note {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.04em;
   color: var(--text-3);
 }
@@ -219,7 +219,7 @@ body.page-home { background: var(--night); }
   color: var(--amber-deep) !important;
   text-shadow: 0 0 18px rgba(226,167,94,.55);
 }
-.leaf:focus-visible { outline: none; }
+.leaf:focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 8px; border-radius: 6px; }
 
 .water-cta {
   position: relative;
@@ -245,11 +245,13 @@ body.page-home { background: var(--night); }
   align-items: center;
   gap: 8px;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--text-3);
 }
 .water-footer p:first-child { max-width: 760px; }
-.water-footer .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.water-footer .contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 20px; }
+.water-footer .contact a { display: inline-block; padding: 12px 0; }
 .page-home .water-footer a { color: var(--night); }
 
 /* ---------- Motion ---------- */
@@ -322,6 +324,9 @@ body.page-home { background: var(--night); }
 
 @media (max-width: 600px) {
   .home-header .bar, .water-footer { padding-left: 24px; padding-right: 24px; }
+  .home-header .bar { padding-top: 16px; padding-bottom: 4px; gap: 4px; }
+  /* On phones the header scrolls away instead of covering the screen */
+  .home-header { position: relative; }
   .leaf { margin-top: 0 !important; }
 }
 

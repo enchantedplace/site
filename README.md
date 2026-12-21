@@ -12,6 +12,7 @@ This is the website for [enchanted.place](https://enchanted.place) — forest ba
 | **Practices** | Programs for communities and organizations, case studies, public walks |
 | **Journeys** | Upcoming journeys |
 | **Objects** | Objects |
+| **Gatherings** | Upcoming events (each hides itself the day after it ends), books, and research in plain words |
 | **About** | Why “enchanted,” vision and mission, Cyndi’s story, FAQ |
 
 ## Look and feel

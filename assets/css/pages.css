@@ -32,8 +32,8 @@
 /* ---------- Practices ---------- */
 
 .persona { padding: 18px 24px; }
-.persona h3 { font-family: var(--font-script); font-weight: 400; font-size: 36px; line-height: 1.2; }
-.persona .role { font-size: 14px; color: var(--text-3); }
+.persona h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.persona .role { font-size: 16px; color: var(--text-3); }
 .persona p { padding-top: 16px; color: var(--text-2); text-wrap: pretty; }
 
 .case { display: flex; flex-direction: column; overflow: hidden; }
@@ -47,16 +47,16 @@
 }
 .case .logo img { max-width: 100%; height: auto; display: block; }
 .case .body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px; }
-.case .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.case .kicker { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
 .case h3 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
-.case p.text { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+.case p.text { font-size: 16px; color: var(--text-2); line-height: 1.6; }
 
 .body-lg { color: var(--text-2); font-size: 17px; text-wrap: pretty; }
 
 /* ---------- Journeys ---------- */
 
 .journey { padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
-.journey .length { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.journey .length { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
 .journey h3 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; line-height: 1.15; }
 
 /* ---------- About ---------- */
@@ -105,3 +105,51 @@
 .faq h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
 .faq .answer { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; color: var(--text-2); }
 .faq .answer p { text-wrap: pretty; }
+
+/* ---------- Gatherings ---------- */
+
+.events { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.event {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+.event[hidden], .events[hidden] { display: none; }
+.event-date { display: flex; flex-direction: column; font-family: var(--font-serif); line-height: 1; }
+.event-date .day { font-size: 64px; color: var(--ink); }
+.event-date .month { font-family: var(--font-sans); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber-deep); padding-top: 10px; }
+.event-body { gap: 14px; max-width: 680px; }
+.event-body h3 { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.15; }
+.event-meta { font-size: 16px; color: var(--text-3); }
+.event-body p.pretty { font-size: 17px; color: var(--text-2); }
+.event-body .btn { margin-top: 8px; }
+.events-empty { font-size: 18px; color: var(--text-2); max-width: 640px; }
+
+.readings { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.readings li { padding: 22px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.readings .title { font-family: var(--font-serif); font-size: 26px; line-height: 1.2; }
+.readings .by { font-size: 14px; letter-spacing: 0.04em; color: var(--amber-deep); }
+.readings li p:last-child { color: var(--text-2); }
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+  gap: 0 64px;
+}
+.findings li { padding: 28px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.findings h3 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.findings p { color: var(--text-2); text-wrap: pretty; }
+.findings a { font-size: 15px; color: var(--amber-deep); text-underline-offset: 3px; align-self: flex-start; padding: 10px 0; }
+.findings a:hover { color: var(--ink); }
+
+@media (max-width: 600px) {
+  .event { grid-template-columns: 1fr; gap: 16px; }
+  .event-date { flex-direction: row; align-items: baseline; gap: 12px; }
+  .event-date .day { font-size: 44px; }
+  .event-date .month { padding-top: 0; }
+}
