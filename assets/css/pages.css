@@ -153,3 +153,22 @@
   .event-date .day { font-size: 44px; }
   .event-date .month { padding-top: 0; }
 }
+
+/* FAQ page: an index of questions, then every answer open (easy to scan, easy for search and screen readers) */
+.faq-page { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 72px; align-items: start; }
+.faq-index { position: sticky; top: 32px; }
+.faq-index ol { list-style: none; padding: 16px 0 0; margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.faq-index li { border-bottom: 1px solid var(--line); }
+.faq-index a { display: block; padding: 12px 0; font-size: 16px; line-height: 1.4; color: var(--text-2); text-decoration: none; }
+.faq-index a:hover { color: var(--ink); }
+.faq-list { display: flex; flex-direction: column; max-width: 680px; }
+.faq-item { padding: 40px 0; border-top: 1px solid var(--ink); scroll-margin-top: 24px; }
+.faq-item:first-child { border-top: none; padding-top: 0; }
+.faq-item h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; margin-bottom: 16px; }
+.faq-item p { font-size: 17px; line-height: 1.65; color: var(--text-2); text-wrap: pretty; }
+.faq-item p + p { margin-top: 14px; }
+.faq-item a { color: var(--amber-deep); }
+@media (max-width: 860px) {
+  .faq-page { grid-template-columns: 1fr; gap: 48px; }
+  .faq-index { position: static; }
+}
