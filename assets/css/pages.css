@@ -32,8 +32,8 @@
 /* ---------- Practices ---------- */
 
 .persona { padding: 18px 24px; }
-.persona h3 { font-family: var(--font-script); font-weight: 400; font-size: 36px; line-height: 1.2; }
-.persona .role { font-size: 14px; color: var(--text-3); }
+.persona h3 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.persona .role { font-size: 16px; color: var(--text-3); }
 .persona p { padding-top: 16px; color: var(--text-2); text-wrap: pretty; }
 
 .case { display: flex; flex-direction: column; overflow: hidden; }
@@ -47,16 +47,16 @@
 }
 .case .logo img { max-width: 100%; height: auto; display: block; }
 .case .body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px; }
-.case .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.case .kicker { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
 .case h3 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
-.case p.text { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+.case p.text { font-size: 16px; color: var(--text-2); line-height: 1.6; }
 
 .body-lg { color: var(--text-2); font-size: 17px; text-wrap: pretty; }
 
 /* ---------- Journeys ---------- */
 
 .journey { padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
-.journey .length { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
+.journey .length { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber-deep); }
 .journey h3 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; line-height: 1.15; }
 
 /* ---------- About ---------- */
