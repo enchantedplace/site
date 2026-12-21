@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="content container stack" style="padding-top:140px; padding-bottom:150px; gap:28px">
 <h1 class="serif balance" style="font-size:clamp(42px, 5.6vw, 76px); line-height:1.08; max-width:900px">Bring an Enchanted experience to your community.</h1>
 <p class="lede" style="font-size:19px; max-width:620px">We design wellness and climate programs for cities, communities and organizations to enhance community wellbeing, environmental stewardship, and social connection.</p>
-<a href="mailto:hi@enchanted.place?subject=Hosting%20an%20Enchanted%20experience" class="btn btn--amber glow" style="margin-top:8px">Start a conversation</a>
+<a href="#start-a-conversation" class="btn btn--amber glow" style="margin-top:8px">Start a conversation</a>
 </div>
 </section>
 
@@ -101,7 +101,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="stack" style="gap:24px">
 <p class="body-lg">We work with you to design a cadence and offering that suits your project goals, budget, and timeline.</p>
-<a href="mailto:hi@enchanted.place?subject=Hosting%20an%20Enchanted%20experience" class="btn btn--dark glow">Start a conversation</a>
+<a href="#start-a-conversation" class="btn btn--dark glow">Start a conversation</a>
 </div>
 </div>
 <div class="stack" style="gap:24px">
@@ -132,6 +132,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </article>
 </div>
+</div>
+</section>
+
+<section id="start-a-conversation" style="border-top:1px solid var(--line); scroll-margin-top:24px">
+<div class="container split" style="padding-top:110px; padding-bottom:130px; gap:64px; align-items:start">
+<div class="stack" style="gap:20px">
+<h2 class="h2">Start a conversation</h2>
+<p class="body-lg">Tell us a little about your group and what you hope for. Only your name and email are required. We read every note ourselves and will write back to set up a call.</p>
+</div>
+<!-- Formspree endpoint for Groups/Organizations. Empty data-endpoint = falls back to a ready-to-send email. -->
+<form class="guide-form" data-form data-endpoint="https://formspree.io/f/xyejnoay" action="https://formspree.io/f/xyejnoay" method="post" data-thanks="Thank you. Your note reached us, and we will write to you soon." data-mail-subject="Start a conversation" data-consent-line="I agree that enchanted.place may keep these details to reply to me.">
+<input type="hidden" name="_subject" value="Start a conversation">
+<div class="field"><label for="o-name">Your name</label><input id="o-name" name="Name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="o-email">Email</label><input id="o-email" name="Email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="o-org">Organization</label><input id="o-org" name="Organization" type="text" autocomplete="organization" placeholder="Optional"></div>
+<fieldset class="field"><legend>Who the experience is for</legend>
+<div class="checks"><label class="check"><input type="checkbox" name="Group" value="City or community centre"> City or community centre</label><label class="check"><input type="checkbox" name="Group" value="Senior residence"> Senior residence</label><label class="check"><input type="checkbox" name="Group" value="Nonprofit or community group"> Nonprofit or community group</label><label class="check"><input type="checkbox" name="Group" value="Team or workplace"> Team or workplace</label><label class="check"><input type="checkbox" name="Group" value="School or youth"> School or youth</label><label class="check"><input type="checkbox" name="Group" value="Something else"> Something else</label></div></fieldset>
+<div class="field"><label for="o-size">About how many people</label><input id="o-size" name="Group size" type="text" inputmode="numeric" placeholder="For example, 15"></div>
+<div class="field"><label for="o-when">When you are thinking of</label><input id="o-when" name="Timing" type="text" placeholder="For example, a spring series"></div>
+<div class="field"><label for="o-message">What you hope for</label><textarea id="o-message" name="Message" rows="5"></textarea></div>
+<label class="check consent"><input type="checkbox" name="Consent" value="Yes" required> I agree that enchanted.place may keep these details to reply to me. You can ask us to delete them at any time.</label>
+<button type="submit" class="btn btn--dark glow">Send my note</button>
+<p class="form-note" data-form-note>Sending opens an email to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a> with your answers filled in, ready for you to send.</p>
+<p class="form-status" data-form-status role="status" aria-live="polite"></p>
+</form>
 </div>
 </section>
 
@@ -179,5 +204,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </footer>
 </div>
+<script src="/assets/js/forms.js" defer></script>
 </body>
 </html>
