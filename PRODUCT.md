@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-<!-- Seeded by Claude on Dec 21, 2026 from the site's code and Cyndi's recorded brand decisions, without an interview. Lines marked (inferred) need Cyndi's confirmation. -->
+<!-- Seeded by Claude on Dec 21, 2026 from the site's code and Cyndi's recorded brand decisions, without an interview. Cyndi confirmed the open lines on Dec 21. -->
 
 ## Platform
 
@@ -61,4 +61,4 @@ The mental health and climate crises share a root cause: distance from intention
 
 - All motion respects `prefers-reduced-motion`.
 - Visible focus states (amber outline or glow) on every interactive element.
-- Audiences include seniors: keep body text comfortable to read and tap targets at least 44px. (inferred)
+- Inclusive design (confirmed by Cyndi, Dec 21): text must be easy to read and interactions easy to use for everyone, including seniors. Keep body text comfortable (16px or larger, strong contrast) and tap targets at least 44px.
