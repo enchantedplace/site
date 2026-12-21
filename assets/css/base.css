@@ -223,3 +223,39 @@ a:hover { color: var(--amber-deep); }
   .glow:hover, .glow:focus-visible { transform: none; }
   .qa .plus { transition: none; }
 }
+
+/* ---------- Letters (newsletter sign-up) ---------- */
+
+.letters-band { background: var(--sand); }
+.letters-band .container {
+  padding-top: 96px;
+  padding-bottom: 96px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 48px;
+  align-items: center;
+}
+.letters-form { display: flex; flex-direction: column; gap: 14px; }
+.letters-form .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.letters-form label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.letters-form input[type="email"] {
+  flex: 1 1 240px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color .6s ease, box-shadow .6s ease;
+}
+.letters-form input[type="email"]:focus { outline: none; border-color: var(--amber); box-shadow: var(--glow-soft); }
+.letters-form button { border: 0; cursor: pointer; font: inherit; font-weight: 500; align-self: auto; }
+.letters-form .consent { font-size: 13px; line-height: 1.55; color: var(--text-3); max-width: 520px; }
+.letters-form .consent a { color: var(--amber-deep); }
+
+/* On dark grounds (letters page) */
+.dark-band .letters-form label, .dark-band .letters-form .consent { color: var(--on-dark-3); }
+.dark-band .letters-form .consent a { color: var(--amber); }
+.dark-band .letters-form input[type="email"] { background: rgba(243,238,228,.06); border-color: rgba(243,238,228,.28); color: var(--paper); }
