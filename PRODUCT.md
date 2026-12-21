@@ -10,7 +10,7 @@ web
 
 ## Users
 
-- People in Metro Vancouver who want to slow down and reconnect with nature, arriving from Luma, Instagram or Substack to find a public forest walk or practice. (inferred from current traffic sources)
+- People in Metro Vancouver who want to slow down and reconnect with nature. Most arrive through a direct link to the site, or from Luma and Instagram, looking for a public forest walk or practice. (confirmed by Cyndi, Dec 21)
 - Organizations considering a hosted practice: seniors' residences, hospitality, nonprofits, civic partners. They want to know what a session is, who leads it and how to book.
 - Future travellers interested in Journeys, and people curious about Objects.
 
