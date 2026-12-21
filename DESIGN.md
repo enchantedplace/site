@@ -75,11 +75,11 @@ components:
 
 # Design System: enchanted.place
 
-<!-- Seeded by Claude on Dec 21, 2026 from assets/css/base.css and Cyndi's Dec 2026 design decisions. The North Star name is a proposal for Cyndi to confirm or rename. -->
+<!-- Seeded by Claude on Dec 21, 2026 from assets/css/base.css and Cyndi's Dec 2026 design decisions. -->
 
 ## Overview
 
-**Creative North Star: "Light through the forest"** (proposed)
+**Creative North Star: "Light through the forest"** (confirmed by Cyndi, Dec 21)
 
 The site should feel like stepping into a forest at dusk: a deep moss-black ground, warm paper, and a single amber light that moves with you. Colors carry the philosophy rather than decorate it. The moss-black is likened to calligraphy ink and to mindfulness; the amber is light coming through the trees.
 
