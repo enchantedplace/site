@@ -13,7 +13,11 @@ This is the website for [enchanted.place](https://enchanted.place) — forest ba
 | **Journeys** | Upcoming journeys |
 | **Objects** | Objects |
 | **Gatherings** | Upcoming events (each hides itself the day after it ends), books, and research in plain words |
-| **About** | Why “enchanted,” vision and mission, Cyndi’s story, FAQ |
+| **About** | Why “enchanted,” vision and mission, Cyndi’s story |
+| **Questions** (`/questions/`, not in the menu) | Every question, plus one page per question at `/questions/<question>/` |
+| **Land acknowledgement** (`/land-acknowledgement/`) | Linked from every footer |
+
+Each page lives in its own folder (`about/index.html` is enchanted.place/about/). The old `about.html`-style files only forward to the new addresses, so links already shared keep working. Links inside the site start with `/`.
 
 ## Look and feel
 
@@ -21,7 +25,7 @@ Warm paper tones, handwritten and serif type, and quiet motion — a leaf drawin
 
 ## Preview on your computer
 
-Double-click `index.html` to open it, or from this folder run:
+Links start with `/`, so open the site through a local server rather than by double-clicking. From this folder run:
 
 ```bash
 npm start

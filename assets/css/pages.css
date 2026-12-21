@@ -174,3 +174,10 @@
 }
 .faq-resources { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.6; color: var(--text-2); }
 .faq-resources li { text-wrap: pretty; }
+/* One question per page: answer first, the other questions beside it */
+.faq-page--single { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+.faq-item--single { padding-top: 0; border-top: none; }
+.faq-item--single p { font-size: 19px; }
+.faq-item h2 a { color: inherit; text-decoration: none; }
+.faq-item h2 a:hover { color: var(--amber-deep); }
+@media (max-width: 860px) { .faq-page--single { grid-template-columns: 1fr; } }
