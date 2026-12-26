@@ -208,3 +208,21 @@
 .guide-form .form-note { font-size: 14px; color: var(--text-3); }
 .guide-form .form-status { font-size: 17px; color: var(--ink); min-height: 1em; }
 .guide-form .form-status:empty { display: none; }
+
+/* About: Start here, book quote cards (swipe / scroll-snap) */
+.book-cards { position: relative; }
+.book-cards__track { list-style: none; margin: 0 -4px; padding: 8px 4px 28px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.book-cards__track:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 16px; }
+.book-card { flex: 0 0 auto; width: min(380px, 82vw); aspect-ratio: 1 / 1; box-sizing: border-box; scroll-snap-align: start; background: #FBF8F2; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 0 #E7DFD0, 0 22px 44px -30px rgba(28,33,27,0.4); padding: 34px 34px 22px; display: flex; flex-direction: column; gap: 14px; }
+.book-card__count { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber-deep); }
+.book-card__quote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.book-card__source { font-size: 14px; color: var(--text-3); }
+.book-card__source cite { display: block; font-style: normal; font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+.book-card__invite { margin-top: auto; padding-top: 12px; border-top: 1px dashed #CFC5B2; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+.book-card__invite .script { font-size: 18px; color: var(--amber-deep); }
+.book-card__leaf { align-self: center; width: 60px; opacity: .9; }
+.book-cards__nav { display: flex; gap: 12px; justify-content: flex-end; }
+.book-cards__btn { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 20px; cursor: pointer; transition: box-shadow .5s ease, border-color .5s ease; }
+.book-cards__btn:hover, .book-cards__btn:focus-visible { border-color: var(--amber); box-shadow: var(--glow-soft); outline: none; }
+.book-cards__btn:disabled { opacity: .35; cursor: default; box-shadow: none; border-color: var(--ink); }
+@media (max-width: 640px) { .book-card { padding: 26px 24px 18px; } .book-card__quote { font-size: 20px; } }
