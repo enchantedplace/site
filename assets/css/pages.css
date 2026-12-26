@@ -220,7 +220,7 @@
 .book-card__source cite { display: block; font-style: normal; font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
 .book-card__invite { margin-top: auto; padding-top: 12px; border-top: 1px dashed #CFC5B2; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 .book-card__invite .script { font-size: 18px; color: var(--amber-deep); }
-.book-card__leaf { align-self: center; width: 60px; padding: 6px 14px; border: 1.5px dashed rgba(138,90,28,0.6); border-radius: 999px; opacity: .9; }
+.book-card__leaf { align-self: center; width: 60px; opacity: .9; }
 .book-cards__nav { display: flex; gap: 12px; justify-content: flex-end; }
 .book-cards__btn { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 20px; cursor: pointer; transition: box-shadow .5s ease, border-color .5s ease; }
 .book-cards__btn:hover, .book-cards__btn:focus-visible { border-color: var(--amber); box-shadow: var(--glow-soft); outline: none; }
