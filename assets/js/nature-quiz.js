@@ -1,22 +1,14 @@
 // Nature connectedness quiz.
-// Statements and weighted points: Nature Connection Index, Table 2 in
-// Richardson et al. (2019), https://doi.org/10.3390/su11123250 (CC BY 4.0).
+// The Enchanted Place nature connectedness index, adapted from the Nature
+// Connection Index (Richardson et al. 2019, https://doi.org/10.3390/su11123250,
+// CC BY 4.0). Two statements are reworded and every statement counts equally,
+// so scores are not comparable with the original index.
 // Everything happens in the page: answers and scores are never stored or sent.
 (function () {
   var form = document.querySelector('[data-nature-quiz]');
   if (!form) return;
 
-  // One row per statement; columns are ratings 1 (completely disagree) to 7 (completely agree).
-  var POINTS = [
-    [0, 1, 2, 3, 5, 9, 15],
-    [0, 0, 1, 2, 4, 6, 10],
-    [0, 1, 2, 3, 6, 10, 16],
-    [0, 1, 2, 3, 6, 11, 19],
-    [0, 1, 2, 3, 6, 10, 17],
-    [0, 1, 2, 4, 7, 13, 23]
-  ];
-  var AVERAGE = 61; // 3,568 adults in England, same paper (mean 61.16)
-  var CLOSE = 3;    // within this many points reads as "close to" the average
+  var MAX_RATING = 7; // 1 is completely disagree, 7 is completely agree
 
   // One small practice per statement, in the same order.
   var INVITATIONS = [
@@ -53,15 +45,15 @@
     });
   }
 
-  function compare(score) {
-    var gap = score - AVERAGE;
-    var place = Math.abs(gap) <= CLOSE ? 'close to' : gap > 0 ? 'above' : 'below';
-    return 'That is ' + place + ' the average of ' + AVERAGE + ', from a study of 3,568 adults in England.';
+  // Average agreement, from 0 (completely disagree throughout) to 100 (completely agree throughout).
+  function scoreOf(answers) {
+    var sum = answers.reduce(function (total, rating) { return total + rating - 1; }, 0);
+    return Math.round(100 * sum / (answers.length * (MAX_RATING - 1)));
   }
 
   function showResult() {
     var answers = ratings();
-    var score = answers.reduce(function (sum, rating, i) { return sum + POINTS[i][rating - 1]; }, 0);
+    var score = scoreOf(answers);
     var lowest = Math.min.apply(null, answers);
     var highest = Math.max.apply(null, answers);
     var pick = answers.lastIndexOf(lowest);
@@ -69,7 +61,6 @@
 
     find('score').textContent = score;
     find('light').style.left = score + '%';
-    find('compare').textContent = compare(score);
     find('invite-lead').textContent = lowest === highest
       ? 'Here is one small practice for this week.'
       : 'Of the six, “' + statement + '” drew one of your quieter answers. Here is one small way in.';
