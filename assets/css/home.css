@@ -101,6 +101,15 @@ body.page-home { background: var(--night); }
   flex-direction: column;
   align-items: center;
 }
+.opening-offer {
+  max-width: 560px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--on-dark-2);
+  text-wrap: balance;
+}
 .write-line { position: relative; display: inline-block; padding: 0 0.15em; }
 .pen { position: absolute; left: 0; top: 62%; width: 0; height: 0; pointer-events: none; }
 .pen img {

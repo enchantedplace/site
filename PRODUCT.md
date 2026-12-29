@@ -40,6 +40,7 @@ The mental health and climate crises share a root cause: distance from intention
 - Values: Invite, don't instruct · Cost is never a barrier · Land teaches slowly; we intend to stay long enough to be taught.
 - Voice for the public site: poetic, sensory and grounded; very little text.
 - Defended vocabulary: *communion* over connection, *practices* over services or classes, *practitioner* over instructor, *tending* over exploring, *invite* over instruct.
+- *Nature-based* for our own walks and programs. Leave *land-based* and *land-based healing* to Indigenous-led work; never use them for ours. (Cyndi, Dec 23)
 - Specific numbers over reassuring adjectives ("less than one kilometre in ninety minutes", not "a gentle pace").
 - The newsletter is called "Letters" on the site: "a letter from the forest, once a month", button "Receive the letters".
 - The land acknowledgement is a matter of precision, not style. Never paraphrase it.
