@@ -53,6 +53,24 @@
 
 .body-lg { color: var(--text-2); font-size: 17px; text-wrap: pretty; }
 
+/* What a session involves: five steps, then the two ways to hold it */
+.session { gap: 32px; scroll-margin-top: 24px; }
+.session h3 { font-size: 34px; line-height: 1.15; }
+.session h4 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.session p { font-size: 16px; color: var(--text-2); text-wrap: pretty; }
+.session-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--ink); }
+.session-steps li { position: relative; padding-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.session-steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); }
+.session-steps .time { font-size: 15px; color: var(--amber-deep); }
+.session-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; padding-top: 28px; }
+.session-ways > div { display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 1000px) {
+  .session-steps { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--ink); margin-left: 6px; gap: 28px; }
+  .session-steps li { padding: 0 0 0 28px; gap: 6px; }
+  .session-steps li::before { top: 7px; left: -6px; }
+  .session-ways { grid-template-columns: 1fr; }
+}
+
 /* ---------- Journeys ---------- */
 
 .journey { padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
