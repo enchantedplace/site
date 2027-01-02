@@ -21,7 +21,7 @@ const REG_COLUMNS = ['id', 'created', 'status', 'walk', 'name', 'email', 'phone'
 // The walks the sheet starts with. On the site, "listed" walks show their letter
 // without registration, and "open" walks take registrations.
 const FIRST_WALKS = [
-  ["feb-13", "open", "2027-02-13", "10:00 to 11:30 am", "Love Letters to the Living: A Letter to Yourself", "Before Valentine’s Day, come and write a love letter to someone who is always with you. We’ll walk slowly, find something in the forest that is easy to love, and borrow that tenderness for a letter to ourselves.\n\nNo one will read it but you. Tea to close.", "Vancouver", "Cyndi", "68", "6", "4", ""],
+  ["feb-13", "open", "2027-02-13", "10:00 to 11:30 am", "Love Letters to the Living: A Letter to Yourself", "Before Valentine’s Day, come and write a love letter to someone who is always with you. We’ll walk slowly, find something in the forest that is easy to love, and borrow that tenderness for a letter to ourselves.\n\nCome as you are.", "Vancouver", "Cyndi", "68", "6", "4", ""],
   ["mar-13", "open", "2027-03-13", "10:00 to 11:30 am", "First Signs of Spring", "Spring begins before it looks like spring. Walk slowly and look for its first changes: a new leaf, fresh moss after rain, a bird you haven’t heard since autumn.\n\nThen write about something small that has begun in you.", "Vancouver", "Cyndi", "68", "6", "4", ""],
   ["apr-10", "open", "2027-04-10", "10:00 to 11:30 am", "The Questions of Spring", "A half-open leaf is neither bud nor leaf. In April the forest is full of things in the middle of becoming something else, and so are many of us.\n\nWe’ll walk, notice what is halfway, and write down the questions spring is asking.", "Vancouver", "Cyndi", "68", "6", "4", ""],
 ];
