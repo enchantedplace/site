@@ -13,6 +13,7 @@ This is the website for [enchanted.place](https://enchanted.place) — forest ba
 | **Journeys** | Upcoming journeys |
 | **Objects** | Objects |
 | **Gatherings** | Upcoming events (each hides itself the day after it ends), books, and research in plain words |
+| **Walks by request** (`/walks/`, not in the menu, linked from Practices, Gatherings and the cost question) | Small circles and one-on-one walks, with prices and a request form |
 | **About** | Why “enchanted,” vision and mission, Cyndi’s story |
 | **Questions** (`/questions/`, not in the menu) | Every question, plus one page per question at `/questions/<question>/` |
 | **Nature connectedness** (`/nature-connectedness/`, not in the menu, linked from About) | A six-statement quiz with an instant score. Nothing is saved or sent |

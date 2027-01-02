@@ -272,3 +272,14 @@
   .nq-light { animation: none; }
   .nq-option, .nq-controls .nq-back { transition: none; }
 }
+
+/* ---------- Walks by request ---------- */
+
+.offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px; }
+.offer { padding: 40px 36px; display: flex; flex-direction: column; gap: 16px; }
+.offer h2 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; line-height: 1.15; }
+.offer p { font-size: 17px; color: var(--text-2); text-wrap: pretty; }
+.offer .price { color: var(--text-3); }
+.offer .amount { font-size: 44px; line-height: 1; color: var(--ink); padding-right: 6px; }
+.offer .btn { margin-top: auto; align-self: flex-start; }
+.offers-note { padding-top: 32px; max-width: 680px; font-size: 17px; color: var(--text-2); text-wrap: pretty; }
