@@ -197,7 +197,7 @@ function markPaid(reg) {
   setCell('Registrations', reg._row, 'paid at', now());
   const walk = findWalk(reg.walk);
   const when = longDate(walk.date) + ', ' + walk.time;
-  const count = reg.places + (Number(reg.places) === 1 ? ' place' : ' places');
+  const count = reg.places + (Number(reg.places) === 1 ? ' person' : ' people');
   try {
     MailApp.sendEmail({
       to: reg.email, name: 'enchanted.place', replyTo: OWNER_EMAIL, subject: 'There is a place for you: ' + walk.title,

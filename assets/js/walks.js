@@ -19,7 +19,8 @@
     return new Intl.DateTimeFormat('en-CA', options).format(new Date(walk.date + 'T12:00:00Z'));
   }
   function longDay(walk) { return day(walk, { weekday: 'long', month: 'long', day: 'numeric' }); }
-  function people(n) { return n + (n === 1 ? ' place' : ' places'); }
+  function places(n) { return n + (n === 1 ? ' place' : ' places'); }
+  function people(n) { return n + (n === 1 ? ' person' : ' people'); }
   function money(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }
   function say(text) { message.textContent = text; message.hidden = !text; }
   function el(tag, className, text) {
@@ -54,7 +55,7 @@
       open.appendChild(el('span', 'envelope-title', walk.title));
       open.appendChild(el('span', 'envelope-meta', walk.time + ' · ' + walk.area));
       open.appendChild(el('span', 'envelope-from', 'from ' + walk.guide));
-      open.appendChild(el('span', 'envelope-left', walk.left ? people(walk.left) + ' left' : 'This circle is full'));
+      open.appendChild(el('span', 'envelope-left', walk.left ? places(walk.left) + ' left' : 'This circle is full'));
       open.addEventListener('click', function () { show(walk); });
       item.appendChild(open);
       list.appendChild(item);
@@ -135,7 +136,7 @@
             return;
           }
           show(fresh);
-          status.textContent = fresh.left ? 'Only ' + people(fresh.left) + ' left now. Nothing was charged.' : '';
+          status.textContent = fresh.left ? 'Only ' + places(fresh.left) + ' left now. Nothing was charged.' : '';
         });
       }
       status.textContent = 'Please check your name and email, then try again. Nothing was charged.';
