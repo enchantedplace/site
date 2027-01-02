@@ -321,7 +321,7 @@
 .walk-price { font-family: var(--font-serif); font-size: 32px; line-height: 1.15; }
 .walk-promise { display: flex; flex-direction: column; gap: 10px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 17px; color: var(--text-2); text-wrap: pretty; }
 .walk-register .form-note { font-size: 16px; color: var(--text-3); }
-.walk-register a, .walk-register .form-note a { color: var(--amber-deep); }
+.walk-register p a { color: var(--amber-deep); }
 .walk-trap { position: absolute; left: -9999px; }
 .walk-close { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .guide-form input[type="tel"], .guide-form select {

@@ -42,7 +42,7 @@
   function draw() {
     list.textContent = '';
     walks.forEach(function (walk) {
-      var item = el('li', 'envelope' + (walk.left ? '' : ' envelope--full'));
+      var item = el('li', 'envelope' + (walk.left || !walk.open ? '' : ' envelope--full'));
       var open = el('button', 'envelope-open');
       open.type = 'button';
       open.setAttribute('aria-expanded', String(walk === current));
@@ -55,7 +55,7 @@
       open.appendChild(el('span', 'envelope-title', walk.title));
       open.appendChild(el('span', 'envelope-meta', walk.time + ' · ' + walk.area));
       open.appendChild(el('span', 'envelope-from', 'from ' + walk.guide));
-      open.appendChild(el('span', 'envelope-left', walk.left ? places(walk.left) + ' left' : 'This circle is full'));
+      open.appendChild(el('span', 'envelope-left', !walk.open ? 'Registration opens soon' : walk.left ? places(walk.left) + ' left' : 'This circle is full'));
       open.addEventListener('click', function () { show(walk); });
       item.appendChild(open);
       list.appendChild(item);
@@ -82,8 +82,19 @@
     find('guide').textContent = walk.guide;
     find('price').textContent = money(walk.price) + ' per person';
     find('minimum').textContent = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'][walk.minimum] || walk.minimum;
-    form.hidden = !walk.left;
-    find('full').hidden = !!walk.left;
+    form.hidden = !walk.open || !walk.left;
+    find('soon').hidden = walk.open;
+    find('full').hidden = !walk.open || !!walk.left;
+    // Offer only the ways to pay that work for this walk; with one, choose it.
+    var ways = Array.prototype.filter.call(form.elements.pay, function (radio) {
+      var works = walk[radio.value];
+      radio.disabled = !works;
+      radio.parentNode.hidden = !works;
+      if (!works) radio.checked = false;
+      return works;
+    });
+    if (ways.length === 1) ways[0].checked = true;
+    find('pay').hidden = ways.length < 2;
     var select = form.elements.places;
     var before = Number(select.value) || 1;
     select.textContent = '';
@@ -97,9 +108,15 @@
   }
 
   function total() {
-    button.textContent = 'Register and pay ' + money(current.price * Number(form.elements.places.value || 1));
+    var sum = money(current.price * Number(form.elements.places.value || 1));
+    var transfer = form.elements.pay.value === 'etransfer';
+    button.textContent = transfer ? 'Register, then e-transfer ' + sum : 'Register and pay ' + sum;
+    find('pay-note').textContent = (transfer
+      ? 'We hold your place for two days while you send the e-transfer. The next screen and an email tell you where to send it.'
+      : 'You pay by card on Stripe’s secure page, in Canadian dollars. Your place is held while you do.')
+      + ' Registration is with Enchanted Place Inc.';
   }
-  form.elements.places.addEventListener('change', total);
+  form.addEventListener('change', total);
 
   find('close').addEventListener('click', function () {
     var index = walks.indexOf(current);
@@ -118,11 +135,22 @@
     status.textContent = 'Holding your place…';
     call({
       action: 'register', walk: current.id, name: f.name.value, email: f.email.value, phone: f.phone.value,
-      places: Number(f.places.value), note: f.note.value, agreed: f.agreed.checked, website: f.website.value
+      places: Number(f.places.value), note: f.note.value, pay: f.pay.value, agreed: f.agreed.checked, website: f.website.value
     }).then(function (data) {
       if (data.url) {
         status.textContent = 'Your place is held for 30 minutes. Opening the payment page…';
         window.location.href = data.url;
+        return;
+      }
+      if (data.etransfer) {
+        var t = data.etransfer;
+        form.reset();
+        thank('Your place is held.', 'To confirm it, send ' + money(t.amount) + ' by Interac e-transfer to ' + t.to + ' within ' + t.days
+          + ' days, with the message ' + t.code + '. We have emailed you these details, and will write again once it arrives.');
+        return load().catch(function () {}); // the registration is safe even if the dates fail to refresh
+      }
+      if (data.error === 'waiting') {
+        status.textContent = 'We are already holding a place for this email. The e-transfer details are in your inbox. To change it, write to hi@enchanted.place.';
         return;
       }
       if (data.error === 'full' || data.error === 'closed') {
@@ -181,7 +209,13 @@
   }
   window.addEventListener('hashchange', returned);
 
-  if (!endpoint) { say(''); none.hidden = false; return; }
+  if (!endpoint) {
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    walks = JSON.parse(find('listed').textContent).filter(function (w) { return w.date > today; });
+    say('');
+    draw();
+    return;
+  }
   if (!returned()) {
     load().catch(function () {
       say('The dates could not be loaded just now. Please try again in a moment, or write to hi@enchanted.place.');

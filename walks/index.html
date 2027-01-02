@@ -11,12 +11,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small walks — enchanted.place</title>
-<meta name="description" content="Small forest bathing walks in Metro Vancouver for four to six people, and one-on-one walks. Choose a date and register here.">
+<meta name="description" content="Small forest bathing walks in Metro Vancouver for up to six people, and one-on-one walks. Choose a date and register here.">
 <link rel="canonical" href="https://enchanted.place/walks/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="enchanted.place">
 <meta property="og:title" content="Small walks — enchanted.place">
-<meta property="og:description" content="Small forest bathing walks in Metro Vancouver for four to six people, and one-on-one walks. Choose a date and register here.">
+<meta property="og:description" content="Small forest bathing walks in Metro Vancouver for up to six people, and one-on-one walks. Choose a date and register here.">
 <meta property="og:url" content="https://enchanted.place/walks/">
 <meta property="og:image" content="https://enchanted.place/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,11 +55,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section class="dark-band" style="background-image:radial-gradient(ellipse 60% 80% at 80% 0%, rgba(226,167,94,0.34), rgba(226,167,94,0) 70%)">
 <div class="container stack" style="padding-top:110px; padding-bottom:96px; gap:24px">
 <h1 class="serif balance" style="font-size:clamp(46px, 6.4vw, 88px); line-height:1.04">Small walks</h1>
-<p class="lede" style="max-width:600px; font-size:clamp(20px, 2vw, 24px)">Ninety minutes in the forest, in a circle of four to six people, or on your own with a guide.</p>
+<p class="lede" style="max-width:600px; font-size:clamp(20px, 2vw, 24px)">Ninety minutes in the forest, in a circle of up to six people, or on your own with a guide.</p>
 </div>
 </section>
 
-<!-- data-endpoint: the web app address of registration/Code.gs (ends in /exec). Empty = no dates shown. -->
+<!-- data-endpoint: the web app address of registration/Code.gs (ends in /exec). While it is empty,
+     the dates in data-listed below show without registration. Once it is set, the sheet decides. -->
 <section id="dates" class="container walks" data-walks data-endpoint="">
 <div class="stack" style="gap:16px">
 <h2 class="h2">A small circle</h2>
@@ -80,12 +81,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="walk-from script">from <span data-guide></span></p>
 <dl>
 <div><dt>The pace</dt><dd>Usually less than one kilometre in ninety minutes, with tea to close.</dd></div>
-<div><dt>Where we meet</dt><dd>We write two days before with the meeting place and the way there.</dd></div>
+<div><dt>Where we meet</dt><dd>In or near Vancouver. We are still confirming the park, and will write two days before with the meeting place and the way there.</dd></div>
 <div><dt>Bring</dt><dd>Layers, and shoes you don’t mind getting muddy. Sit mats and tea are with us. We walk in the rain.</dd></div>
 </dl>
 </div>
 <div class="walk-register">
 <p class="walk-price" data-price></p>
+<p class="form-note">There is nothing to add at checkout.</p>
+<div class="stack" style="gap:20px" data-soon hidden>
+<p class="body-lg">Registration opens soon. Our letters will tell you when.</p>
+<a href="/letters/" class="btn btn--dark glow">Receive the letters</a>
+</div>
 <p class="body-lg" data-full hidden>This circle is full. You are welcome in another letter, or <a href="#one-on-one">one-on-one</a>.</p>
 <form class="guide-form" data-register>
 <div class="field"><label for="w-name">Your name</label><input id="w-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
@@ -94,14 +100,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="field"><label for="w-places">How many people</label><select id="w-places" name="places"></select></div>
 <div class="field"><label for="w-note">Anything that would help us welcome you (optional)</label><textarea id="w-note" name="note" rows="3" maxlength="2000"></textarea></div>
 <div class="walk-trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<fieldset class="field" data-pay><legend>How you would like to pay</legend>
+<div class="checks"><label class="check"><input type="radio" name="pay" value="card" required> Card</label><label class="check"><input type="radio" name="pay" value="etransfer"> E-transfer</label></div></fieldset>
 <div class="walk-promise">
-<p>If fewer than <span data-minimum>four</span> people register, or we cancel for weather, you’ll get a full refund.</p>
+<p>If fewer than <span data-minimum>four</span> people register, or we move or cancel the walk for any reason, you’ll get a full refund.</p>
 <p>If your plans change, we refund you in full up to seven days before. After that, you can give your place to a friend.</p>
 </div>
 <label class="check consent"><input type="checkbox" name="agreed" required> I agree to this, and that enchanted.place may keep these details for this walk. You can ask us to delete them at any time.</label>
 <button type="submit" class="btn btn--dark glow">Register and pay</button>
 <p class="form-status" data-status role="status" aria-live="polite"></p>
-<p class="form-note">You pay by card on Stripe’s secure page, in Canadian dollars. Your place is held while you do. Registration is with Enchanted Place Inc.</p>
+<p class="form-note" data-pay-note></p>
 </form>
 <p class="form-note">If cost stands between you and the forest, write to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a> before you register.</p>
 <button type="button" class="walk-close" data-close>Back to the letters</button>
@@ -113,6 +121,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <h3 data-done-title tabindex="-1"></h3>
 <p data-done-text></p>
 </div>
+<script type="application/json" data-listed>
+[
+ {"id": "2027-02-13", "date": "2027-02-13", "time": "10:00 to 11:30 am", "title": "Love Letters to the Living: A Letter to Yourself", "area": "Vancouver", "guide": "Cyndi", "price": 68, "minimum": 4, "left": 6,
+  "letter": "Before Valentine’s Day, come and write a love letter to someone who is always with you. We’ll walk slowly, find something in the forest that is easy to love, and borrow that tenderness for a letter to ourselves.\n\nNo one will read it but you. Tea to close."},
+ {"id": "2027-03-13", "date": "2027-03-13", "time": "10:00 to 11:30 am", "title": "First Signs of Spring", "area": "Vancouver", "guide": "Cyndi", "price": 68, "minimum": 4, "left": 6,
+  "letter": "Spring begins before it looks like spring. Walk slowly and look for its first changes: a new leaf, fresh moss after rain, a bird you haven’t heard since autumn.\n\nThen write about something small that has begun in you."},
+ {"id": "2027-04-10", "date": "2027-04-10", "time": "10:00 to 11:30 am", "title": "The Questions of Spring", "area": "Vancouver", "guide": "Cyndi", "price": 68, "minimum": 4, "left": 6,
+  "letter": "A half-open leaf is neither bud nor leaf. In April the forest is full of things in the middle of becoming something else, and so are many of us.\n\nWe’ll walk, notice what is halfway, and write down the questions spring is asking."}
+]
+</script>
 <noscript><p class="body-lg">To see the next dates and register, please turn on JavaScript, or write to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a>.</p></noscript>
 </section>
 
@@ -120,7 +138,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="container split" style="padding-top:110px; padding-bottom:130px; gap:64px; align-items:start">
 <div class="stack" style="gap:20px">
 <h2 class="h2">One-on-one</h2>
-<p class="walk-price">$180 per walk</p>
+<p class="walk-price">$188 for 90 minutes</p>
 <p class="body-lg">You, a guide and the forest. We choose the day together, and the walk follows your pace. Tell us when you are free, and we will write back with a day. You pay once we have agreed on it.</p>
 <p class="body-lg">Coming with a group of your own? <a href="/practices/#start-a-conversation" style="color:var(--amber-deep)">Start a conversation</a>.</p>
 </div>
