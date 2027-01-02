@@ -298,6 +298,7 @@
 .envelope-open:hover .envelope-seal { transform: scale(1.05); }
 .envelope-date { font-family: var(--font-serif); font-size: 32px; line-height: 1.1; }
 .envelope-title { font-size: 17px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.envelope-meta, .walk-when { white-space: pre-line; }
 .envelope-meta { font-size: 16px; color: var(--text-2); }
 .envelope-from { font-family: var(--font-script); font-size: 28px; line-height: 1.2; color: var(--amber-deep); }
 .envelope-left { margin-top: auto; font-size: 16px; color: var(--text-2); }

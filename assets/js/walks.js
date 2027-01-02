@@ -53,7 +53,7 @@
       open.appendChild(seal);
       open.appendChild(el('span', 'envelope-date', day(walk, { month: 'long', day: 'numeric' })));
       open.appendChild(el('span', 'envelope-title', walk.title));
-      open.appendChild(el('span', 'envelope-meta', walk.time + ' · ' + walk.area));
+      open.appendChild(el('span', 'envelope-meta', walk.time + '\n' + walk.area));
       open.appendChild(el('span', 'envelope-from', 'from ' + walk.guide));
       open.appendChild(el('span', 'envelope-left', !walk.open ? 'Registration opens soon' : walk.left ? places(walk.left) + ' left' : 'This circle is full'));
       open.addEventListener('click', function () { show(walk); });
@@ -76,7 +76,7 @@
     current = walk;
     done.hidden = true;
     letter.hidden = false;
-    find('when').textContent = longDay(walk) + ' · ' + walk.time + ' · ' + walk.area;
+    find('when').textContent = [longDay(walk), walk.time, walk.area].join('\n');
     find('title').textContent = walk.title;
     find('body').textContent = walk.letter;
     find('guide').textContent = walk.guide;
