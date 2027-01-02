@@ -10,13 +10,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walks by request — enchanted.place</title>
-<meta name="description" content="Small forest bathing walks for four to six people, and one-on-one walks, by request in Metro Vancouver. $65 per person, or $180 one-on-one.">
+<title>Small walks — enchanted.place</title>
+<meta name="description" content="Small forest bathing walks in Metro Vancouver for four to six people, and one-on-one walks. Choose a date and register here.">
 <link rel="canonical" href="https://enchanted.place/walks/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="enchanted.place">
-<meta property="og:title" content="Walks by request — enchanted.place">
-<meta property="og:description" content="Small forest bathing walks for four to six people, and one-on-one walks, by request in Metro Vancouver. $65 per person, or $180 one-on-one.">
+<meta property="og:title" content="Small walks — enchanted.place">
+<meta property="og:description" content="Small forest bathing walks in Metro Vancouver for four to six people, and one-on-one walks. Choose a date and register here.">
 <meta property="og:url" content="https://enchanted.place/walks/">
 <meta property="og:image" content="https://enchanted.place/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -53,62 +53,87 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="main" tabindex="-1">
 <section class="dark-band" style="background-image:radial-gradient(ellipse 60% 80% at 80% 0%, rgba(226,167,94,0.34), rgba(226,167,94,0) 70%)">
-<div class="container stack" style="padding-top:140px; padding-bottom:120px; gap:24px">
-<h1 class="serif balance" style="font-size:clamp(46px, 6.4vw, 88px); line-height:1.04">Walks by request</h1>
-<p class="lede" style="max-width:600px; font-size:clamp(20px, 2vw, 24px)">Ninety minutes in the forest, in a small circle or on your own with a guide.</p>
-<a href="#request" class="btn btn--sm btn--amber glow" style="align-self:flex-start">Request a walk</a>
+<div class="container stack" style="padding-top:110px; padding-bottom:96px; gap:24px">
+<h1 class="serif balance" style="font-size:clamp(46px, 6.4vw, 88px); line-height:1.04">Small walks</h1>
+<p class="lede" style="max-width:600px; font-size:clamp(20px, 2vw, 24px)">Ninety minutes in the forest, in a circle of four to six people, or on your own with a guide.</p>
 </div>
 </section>
 
-<section id="ways" class="container" style="padding-top:110px; padding-bottom:110px">
-<div class="offers">
-<article class="card offer">
-<h2>A small circle</h2>
-<p class="price"><span class="amount">$65</span> per person</p>
-<p>Four to six people, one guide. We hold a few dates each season and walk once four people have said yes.</p>
-<a href="#request" class="btn btn--dark glow" data-choose="w-circle">Request a place</a>
+<!-- data-endpoint: the web app address of registration/Code.gs (ends in /exec). Empty = no dates shown. -->
+<section id="dates" class="container walks" data-walks data-endpoint="">
+<div class="stack" style="gap:16px">
+<h2 class="h2">A small circle</h2>
+<p class="body-lg" style="max-width:600px">Each walk is an invitation from its guide. Open a letter to read it and register.</p>
+</div>
+<p class="walks-message" data-message role="status">Looking for the next letters…</p>
+<div class="walks-none stack" data-none hidden>
+<p class="body-lg">No dates are open right now. New walks are announced first in our monthly letter.</p>
+<a href="/letters/" class="btn btn--dark glow">Receive the letters</a>
+</div>
+<ul class="envelopes" data-list hidden></ul>
+
+<article id="walk-letter" class="walk-letter" data-letter hidden>
+<div class="walk-letter-body">
+<p class="walk-when" data-when></p>
+<h3 data-title tabindex="-1"></h3>
+<p class="walk-text" data-body></p>
+<p class="walk-from script">from <span data-guide></span></p>
+<dl>
+<div><dt>The pace</dt><dd>Usually less than one kilometre in ninety minutes, with tea to close.</dd></div>
+<div><dt>Where we meet</dt><dd>We write two days before with the meeting place and the way there.</dd></div>
+<div><dt>Bring</dt><dd>Layers, and shoes you don’t mind getting muddy. Sit mats and tea are with us. We walk in the rain.</dd></div>
+</dl>
+</div>
+<div class="walk-register">
+<p class="walk-price" data-price></p>
+<p class="body-lg" data-full hidden>This circle is full. You are welcome in another letter, or <a href="#one-on-one">one-on-one</a>.</p>
+<form class="guide-form" data-register>
+<div class="field"><label for="w-name">Your name</label><input id="w-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+<div class="field"><label for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+<div class="field"><label for="w-phone">Phone, for the morning of the walk (optional)</label><input id="w-phone" name="phone" type="tel" autocomplete="tel" maxlength="60"></div>
+<div class="field"><label for="w-places">How many places</label><select id="w-places" name="places"></select></div>
+<div class="field"><label for="w-note">Anything that would help us welcome you (optional)</label><textarea id="w-note" name="note" rows="3" maxlength="2000"></textarea></div>
+<div class="walk-trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div class="walk-promise">
+<p>If fewer than <span data-minimum>four</span> people register, or we cancel for weather, you’ll get a full refund.</p>
+<p>If your plans change, we refund you in full up to seven days before. After that, you can give your place to a friend.</p>
+</div>
+<label class="check consent"><input type="checkbox" name="agreed" required> I agree to this, and that enchanted.place may keep these details for this walk. You can ask us to delete them at any time.</label>
+<button type="submit" class="btn btn--dark glow">Register and pay</button>
+<p class="form-status" data-status role="status" aria-live="polite"></p>
+<p class="form-note">You pay by card on Stripe’s secure page, in Canadian dollars. Your place is held while you do. Registration is with Enchanted Place Inc.</p>
+</form>
+<p class="form-note">If cost stands between you and the forest, write to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a> before you register.</p>
+<button type="button" class="walk-close" data-close>Back to the letters</button>
+</div>
 </article>
-<article class="card offer">
-<h2>One-on-one</h2>
-<p class="price"><span class="amount">$180</span> per walk</p>
-<p>You, a guide and the forest. We choose the day together, and the walk follows your pace.</p>
-<a href="#request" class="btn btn--dark glow" data-choose="w-one">Request a one-on-one</a>
-</article>
+
+<div class="walk-done" data-done hidden>
+<div class="walk-breath" aria-hidden="true"></div>
+<h3 data-done-title tabindex="-1"></h3>
+<p data-done-text></p>
 </div>
-<p class="offers-note">Both include tea and a sit mat, and usually cover less than one kilometre. If cost is what stands between you and the forest, tell us in your note.</p>
+<noscript><p class="body-lg">To see the next dates and register, please turn on JavaScript, or write to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a>.</p></noscript>
 </section>
 
-<section style="background:var(--sand)">
-<div class="container split" style="padding-top:110px; padding-bottom:110px; gap:64px; align-items:start">
-<h2 class="h2">How it works</h2>
-<ol class="care-list">
-<li><h3>You ask</h3><p>Tell us which walk you would like and when you are free.</p></li>
-<li><h3>We write back</h3><p>We offer you a date and a meeting place. Nothing is booked yet.</p></li>
-<li><h3>You say yes</h3><p>You pay only once your walk is confirmed. We walk in the rain, and cancel only for snow, ice or wind warnings.</p></li>
-</ol>
-</div>
-</section>
-
-<section id="request" class="container" style="padding-top:110px; padding-bottom:130px; scroll-margin-top:24px">
-<div class="split" style="gap:64px; align-items:start">
+<section id="one-on-one" style="background:var(--sand); scroll-margin-top:24px">
+<div class="container split" style="padding-top:110px; padding-bottom:130px; gap:64px; align-items:start">
 <div class="stack" style="gap:20px">
-<h2 class="h2">Request a walk</h2>
-<p class="body-lg">Asking is not a commitment. We read every note ourselves and will write back with a date.</p>
+<h2 class="h2">One-on-one</h2>
+<p class="walk-price">$180 per walk</p>
+<p class="body-lg">You, a guide and the forest. We choose the day together, and the walk follows your pace. Tell us when you are free, and we will write back with a day. You pay once we have agreed on it.</p>
 <p class="body-lg">Coming with a group of your own? <a href="/practices/#start-a-conversation" style="color:var(--amber-deep)">Start a conversation</a>.</p>
 </div>
 <!-- Uses the same Formspree form as Start a conversation; the subject line tells them apart. -->
-<form class="guide-form" data-form data-endpoint="https://formspree.io/f/xyejnoay" action="https://formspree.io/f/xyejnoay" method="post" data-thanks="Thank you. Your request reached us, and we will write to you soon with a date." data-mail-subject="Walk request" data-consent-line="I agree that enchanted.place may keep these details to reply to me.">
-<input type="hidden" name="_subject" value="Walk request">
-<fieldset class="field"><legend>Which walk</legend>
-<div class="checks"><label class="check"><input id="w-circle" type="radio" name="Walk" value="A small circle" required> A small circle</label><label class="check"><input id="w-one" type="radio" name="Walk" value="One-on-one"> One-on-one</label></div></fieldset>
-<div class="field"><label for="w-name">Your name</label><input id="w-name" name="Name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="w-email">Email</label><input id="w-email" name="Email" type="email" autocomplete="email" required></div>
+<form class="guide-form" data-form data-endpoint="https://formspree.io/f/xyejnoay" action="https://formspree.io/f/xyejnoay" method="post" data-thanks="Thank you. Your request reached us, and we will write to you soon with a day." data-mail-subject="One-on-one walk" data-consent-line="I agree that enchanted.place may keep these details to reply to me.">
+<input type="hidden" name="_subject" value="One-on-one walk">
+<div class="field"><label for="o-name">Your name</label><input id="o-name" name="Name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="o-email">Email</label><input id="o-email" name="Email" type="email" autocomplete="email" required></div>
 <fieldset class="field"><legend>When you are free</legend>
 <div class="checks"><label class="check"><input type="checkbox" name="Availability" value="Weekday mornings"> Weekday mornings</label><label class="check"><input type="checkbox" name="Availability" value="Weekday afternoons"> Weekday afternoons</label><label class="check"><input type="checkbox" name="Availability" value="Saturdays"> Saturdays</label><label class="check"><input type="checkbox" name="Availability" value="Sundays"> Sundays</label></div></fieldset>
-<div class="field"><label for="w-people">How many places</label><input id="w-people" name="Places" type="text" inputmode="numeric" placeholder="For example, 2"></div>
-<div class="field"><label for="w-note">Anything you would like us to know</label><textarea id="w-note" name="Message" rows="5" placeholder="Optional"></textarea></div>
+<div class="field"><label for="o-note">Anything you would like us to know</label><textarea id="o-note" name="Message" rows="4" placeholder="Optional"></textarea></div>
 <label class="check consent"><input type="checkbox" name="Consent" value="Yes" required> I agree that enchanted.place may keep these details to reply to me. You can ask us to delete them at any time.</label>
-<button type="submit" class="btn btn--dark glow">Send my request</button>
+<button type="submit" class="btn btn--dark glow">Ask for a one-on-one</button>
 <p class="form-note" data-form-note>Sending opens an email to <a href="mailto:hi@enchanted.place">hi@enchanted.place</a> with your answers filled in, ready for you to send.</p>
 <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 </form>
