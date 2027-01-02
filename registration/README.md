@@ -1,6 +1,6 @@
 # Walk registration
 
-People register for a small walk at `/walks/` and pay by card or Interac e-transfer. The dates, places and registrations live in a private Google Sheet. `Code.gs` runs inside that sheet and connects it to the website and to Stripe, which takes the payment.
+People register for a small walk at `/gatherings/walks/` and pay by card or Interac e-transfer. The dates, places and registrations live in a private Google Sheet. `Code.gs` runs inside that sheet and connects it to the website and to Stripe, which takes the payment.
 
 ## Set up, once
 
@@ -9,7 +9,7 @@ People register for a small walk at `/walks/` and pay by card or Interac e-trans
 3. In Apps Script, open **Project Settings > Script properties** and add `STRIPE_KEY` with that key. Never put the key in this repository, an email or a chat.
 4. Reload the sheet. Choose **Walks > Set up this sheet** and allow access.
 5. In Apps Script choose **Deploy > New deployment > Web app**, run as **Me**, access **Anyone**. Copy the address that ends in `/exec`.
-6. Put that address in `data-endpoint` on the `#dates` section of `walks/index.html`.
+6. Put that address in `data-endpoint` on the `#dates` section of `gatherings/walks/index.html`.
 7. Register once with Stripe's practice card, 4242 4242 4242 4242. When it works, replace `STRIPE_KEY` with a live restricted key.
 
 If `Code.gs` changes later: **Deploy > Manage deployments > Edit > New version**, so the address stays the same.

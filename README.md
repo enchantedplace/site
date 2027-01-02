@@ -13,7 +13,7 @@ This is the website for [enchanted.place](https://enchanted.place) — forest ba
 | **Journeys** | Upcoming journeys |
 | **Objects** | Objects |
 | **Gatherings** | Upcoming events (each hides itself the day after it ends), books, and research in plain words |
-| **Small walks** (`/walks/`, not in the menu, linked from Practices, Gatherings and the cost question) | Dates people can register and pay for on the site, and a one-on-one request form. How it works: [registration/README.md](registration/README.md) |
+| **Small walks** (`/gatherings/walks/`, under Gatherings, not in the menu itself, also linked from Practices and the cost question) | Dates people can register and pay for on the site, and a one-on-one request form. How it works: [registration/README.md](registration/README.md) |
 | **About** | Why “enchanted,” vision and mission, Cyndi’s story |
 | **Questions** (`/questions/`, not in the menu) | Every question, plus one page per question at `/questions/<question>/` |
 | **Nature connectedness** (`/nature-connectedness/`, not in the menu, linked from About) | A six-statement quiz with an instant score. Nothing is saved or sent |

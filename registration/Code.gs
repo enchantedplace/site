@@ -8,7 +8,7 @@
  * The Stripe key is never written here. It goes in Project Settings > Script
  * properties, as STRIPE_KEY.
  */
-const SITE = 'https://enchanted.place/walks/';
+const SITE = 'https://enchanted.place/gatherings/walks/';
 const OWNER_EMAIL = 'hi@enchanted.place';
 const TIMEZONE = 'America/Vancouver';
 const HOLD_MINUTES = 31; // Stripe's shortest payment window is 30 minutes

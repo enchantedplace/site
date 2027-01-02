@@ -160,7 +160,7 @@ main:focus { outline: none; }
 /* Padding gives each link a 44px tap target without changing the look */
 .nav-links a { color: var(--paper); text-decoration: none; padding: 12px 0; }
 .nav-links a:hover { color: var(--amber); }
-.nav-links a[aria-current="page"] { color: var(--amber); }
+.nav-links a[aria-current] { color: var(--amber); }
 
 /* ---------- Dark band with amber light ---------- */
 
