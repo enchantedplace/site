@@ -160,7 +160,7 @@ main:focus { outline: none; }
 /* Padding gives each link a 44px tap target without changing the look */
 .nav-links a { color: var(--paper); text-decoration: none; padding: 12px 0; }
 .nav-links a:hover { color: var(--amber); }
-.nav-links a[aria-current="page"] { color: var(--amber); }
+.nav-links a[aria-current] { color: var(--amber); }
 
 /* ---------- Dark band with amber light ---------- */
 
@@ -245,10 +245,11 @@ main:focus { outline: none; }
 
 @media (max-width: 600px) {
   .container, .site-nav, .site-footer .inner { padding-left: 24px; padding-right: 24px; }
-  /* Phones: wordmark on top, the links beneath it (two short rows at most) */
+  /* Phones: wordmark on top, the links beneath it in one row */
   .site-nav { padding-top: 16px; padding-bottom: 4px; gap: 4px; }
-  .nav-links { width: 100%; gap: 0 22px; font-size: 13px; letter-spacing: 0.1em; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 0 8px; font-size: clamp(13px, 3.7vw, 15px); letter-spacing: 0.02em; }
 }
+@media (max-width: 340px) { .nav-links { letter-spacing: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }

@@ -169,4 +169,5 @@ Soft curves and circles. Buttons are full pills (999px); cards have gently round
 - **Don't** use forest green or any second accent color.
 - **Don't** use Give You Glory for body text, buttons or navigation.
 - **Don't** add dense blocks of text; the site says little.
+- **Don't** put a dot (·) between date, time, place and price. Give each its own line, so the eye finds the one it needs.
 - **Don't** use hard drop shadows; depth comes from amber light.

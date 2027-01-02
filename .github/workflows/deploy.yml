@@ -23,6 +23,8 @@ jobs:
     steps:
       # v6+ supports SHA-256 repos (this repo was created with hash_algorithm=sha256)
       - uses: actions/checkout@v6
+      # Setup notes and the sheet script are for us, not for visitors
+      - run: rm -rf registration
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
